@@ -14,7 +14,7 @@ Usage (from the project root):
 import argparse, glob, os, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CODE = os.path.join(ROOT, 'third_party', 'TransMorph_OASIS')
+CODE = os.path.join(ROOT, 'TransMorph_repo', 'TransMorph_OASIS')
 sys.path.insert(0, CODE)
 
 import numpy as np

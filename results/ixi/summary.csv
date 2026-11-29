@@ -1,0 +1,6 @@
+metric,mean,std,n_cases
+Dice (official: mean/std over all structure x case values),0.7526816637169004,0.12572502837764368,115
+Dice (mean/std across cases),0.7526816637169003,0.030485703864615948,115
+"% |J|<=0 (official, across cases)",1.5019978588412268,0.34153585750805787,115
+"% |J|<=0 (Learn2Reg function, for cross-dataset table)",1.6018528608695652,0.3641505532702431,115
+Affine-only Dice over 46 labels (before registration),0.2992492,0.02712266481174803,115
