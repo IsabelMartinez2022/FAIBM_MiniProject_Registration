@@ -1,10 +1,10 @@
 """
-Turns the per-label CSV from ixi_infer.py into the numbers reported for IXI.
+Turns the per-label CSV from ixi_infer.py (over 46 labels) into the numbers reported for IXI.
 
-The grouping is the one in the official third_party/TransMorph_IXI/analysis.py:
-30 FreeSurfer labels -> 17 structures (left/right averaged). The official
-'Dice mean +- std' is taken over ALL structure x case entries (17 x 115 values).
-The assignment asks for mean +- SD across cases, so we report both.
+Follows the grouping given by TransMorph_repo/TransMorph_IXI/analysis.py:
+30 FreeSurfer labels (17 structures, left/right averaged). 
+The official 'Dice mean +- std' is taken over 17 × 115 structure-case values.
+EXTRA: Mean +- SD across 115 cases.
 
 Usage:
   python scripts/ixi_summarize.py --csv outputs/ixi/TransMorph_ncc_1_diffusion_1.csv
@@ -13,7 +13,6 @@ import argparse, csv, os
 import numpy as np
 import pandas as pd
 
-# Copied from analysis.py
 OUTSTRUCT = ['Brain-Stem', 'Thalamus', 'Cerebellum-Cortex', 'Cerebral-White-Matter', 'Cerebellum-White-Matter',
              'Putamen', 'VentralDC', 'Pallidum', 'Caudate', 'Lateral-Ventricle', 'Hippocampus', '3rd-Ventricle',
              '4th-Ventricle', 'Amygdala', 'Cerebral-Cortex', 'CSF', 'choroid-plexus']
