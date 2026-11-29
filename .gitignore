@@ -1,0 +1,16 @@
+# Large files: never commit (GBs). Everyone downloads them with scripts/download.sh
+dataset/
+weights/
+outputs/
+*.zip
+*.pkl
+*.pth
+*.pth.tar
+*.npz
+*.npy
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
