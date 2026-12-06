@@ -1,4 +1,0 @@
-metric,mean,std,n_cases
-Dice (official: mean/std over all structure x case values),0.5942712110198075,0.16333004586957342,115
-Dice (mean/std across cases),0.5942712110198074,0.0454747977190899,115
-"% |J|<=0 (official, across cases)",0.0,0.0,115
