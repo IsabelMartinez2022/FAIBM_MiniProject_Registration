@@ -1,6 +1,6 @@
 # BONUS TASK: TransMorph-Large vs standard TransMorph (OASIS)
 
-Everything in this folder comes from the **bonus task**, not Task 2 (Task 2 results are in `../oasis/` and `../ixi/`).
+Everything in this folder comes from the **bonus task**, not Task 2 (Task 2 results are in `../../../results/oasis/` and `../../../results/ixi/`).
 
 - **Dataset:** OASIS, Learn2Reg 2021 Task 3, the same 19 validation pairs as Task 2 (`dataset/OASIS/Test`).
 - **Models:** standard `TransMorph` and `TransMorph-Large`, both the authors' released pretrained OASIS weights.
@@ -12,13 +12,13 @@ Everything in this folder comes from the **bonus task**, not Task 2 (Task 2 resu
 
 ## Reproduce
 ```
-bash scripts/colab/launch_bonus.sh A100     # runs scripts/colab/run_bonus.py on Colab, writes results/bonus/
+bash scripts/colab/launch_bonus.sh A100     # runs scripts/colab/run_bonus.py on Colab, writes bonus/results/oasis/
 ```
 
 ## Files
 | Path | Content |
 |---|---|
-| `oasis_standard/`, `oasis_large/` | `per_case.csv`, `per_structure_*`, `summary.csv`, `inference_cost.csv` |
+| `transmorph/`, `transmorph-large/` (one folder per model) | `per_case.csv`, `per_structure_*`, `summary.csv`, `inference_cost.csv` |
 | `comparison.csv` | mean ± std per model, parameters, time, GPU memory |
 | `paired_TransMorph-Large_vs_TransMorph.csv` | paired per-case differences, Wilcoxon p |
 | `per_structure_{dice,hd95}_delta.csv` | per-label differences |

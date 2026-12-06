@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Local launcher: packs the code, rents a Colab GPU (default A100), runs run_bonus.py in the background on the VM
-# (a single long `colab exec` hits the CLI's 120 s HTTP read timeout), polls its log, downloads results/bonus.
+# (a single long `colab exec` hits the CLI's 120 s HTTP read timeout), polls its log, downloads bonus/results/oasis.
 # Usage (project root):  bash scripts/colab/launch_bonus.sh [A100|L4|T4]
 set -e
 GPU=${1:-A100}
@@ -19,4 +19,4 @@ colab download -s $S /content/run.log bonus_run.log || true
 colab download -s $S /content/bonus_results.tgz bonus_results.tgz
 colab stop -s $S
 tar xzf bonus_results.tgz && rm bonus_results.tgz
-echo "Results in results/bonus/"
+echo "Results in bonus/results/oasis/"

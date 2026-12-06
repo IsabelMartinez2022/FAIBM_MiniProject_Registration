@@ -9,7 +9,7 @@ Output: <out_dir>/comparison.csv           mean +- std per model and metric
         <out_dir>/figures/*.png
 
 Usage (from the project root):
-  python scripts/compare.py --models TransMorph=results/oasis TransMorph-Large=results/bonus/oasis_large --ref TransMorph
+  python scripts/compare.py --models TransMorph=results/oasis TransMorph-Large=bonus/results/oasis/transmorph-large --ref TransMorph
 """
 import argparse, os
 
@@ -28,7 +28,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--models', nargs='+', required=True, help='name=folder pairs, e.g. TransMorph=results/oasis')
     ap.add_argument('--ref', default=None, help='reference model name (default: first)')
-    ap.add_argument('--out_dir', default='results/bonus')
+    ap.add_argument('--out_dir', default='bonus/results/oasis')
     args = ap.parse_args()
 
     dirs = dict(m.split('=', 1) for m in args.models)

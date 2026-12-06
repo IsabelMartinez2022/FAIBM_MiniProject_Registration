@@ -3,7 +3,7 @@ BONUS TASK driver, runs ON the Colab VM (GPU runtime). Inference only, no traini
 Expects /content/code.tgz (made by launch_bonus.sh: scripts/ + TransMorph_repo/ + requirements.txt).
 
 Steps: unpack -> install -> download OASIS data + weights (standard and Large) -> infer + eval both models
-       -> scripts/compare.py -> /content/bonus_results.tgz (contains results/bonus/...)
+       -> scripts/compare.py -> /content/bonus_results.tgz (contains bonus/results/oasis/...)
 """
 import os, subprocess, sys, tarfile
 
@@ -31,19 +31,19 @@ test = subprocess.run("find dataset -type d -name Test | head -1", shell=True, c
 assert test, 'OASIS Test folder not found'
 
 B = 'outputs/bonus'
-for variant, folder in [('TransMorph', 'oasis_standard'), ('TransMorph-Large', 'oasis_large')]:
+for variant, folder in [('TransMorph', 'transmorph'), ('TransMorph-Large', 'transmorph-large')]:
     out = f'{B}/{folder}'
     sh(f'python scripts/oasis_infer.py --pkl_dir {test} --weights_dir weights/OASIS/{variant} --variant {variant} --out_dir {out} --save_images 3')
     sh(f'python scripts/oasis_eval.py --pkl_dir {test} --disp_dir {out}/task_03 --out_dir {out} --save_images 3')
 
-# Results are copied to results/bonus/ so they are clearly the bonus-task outputs
-sh('mkdir -p results/bonus')
-for folder in ['oasis_standard', 'oasis_large']:
-    sh(f'mkdir -p results/bonus/{folder} && cp {B}/{folder}/*.csv results/bonus/{folder}/')
-sh('python scripts/compare.py --models TransMorph=results/bonus/oasis_standard TransMorph-Large=results/bonus/oasis_large --ref TransMorph --out_dir results/bonus')
-sh('cat results/bonus/comparison.csv')
+# Results are copied to bonus/results/oasis/ so they are clearly the bonus-task outputs
+sh('mkdir -p bonus/results/oasis')
+for folder in ['transmorph', 'transmorph-large']:
+    sh(f'mkdir -p bonus/results/oasis/{folder} && cp {B}/{folder}/*.csv bonus/results/oasis/{folder}/')
+sh('python scripts/compare.py --models TransMorph=bonus/results/oasis/transmorph TransMorph-Large=bonus/results/oasis/transmorph-large --ref TransMorph --out_dir bonus/results/oasis')
+sh('cat bonus/results/oasis/comparison.csv')
 
 with tarfile.open('/content/bonus_results.tgz', 'w:gz') as t:
-    t.add(f'{W}/results/bonus', arcname='results/bonus')
-    t.add(f'{W}/{B}/oasis_large/images', arcname='outputs/bonus/oasis_large/images')
+    t.add(f'{W}/bonus/results/oasis', arcname='bonus/results/oasis')
+    t.add(f'{W}/{B}/transmorph-large/images', arcname='outputs/bonus/transmorph-large/images')
 print('DONE')
