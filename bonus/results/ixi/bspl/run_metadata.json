@@ -1,0 +1,14 @@
+{
+  "variant": "bspl",
+  "split": "Test",
+  "n_cases": 115,
+  "checkpoint": "TransMorph_bspl_Validation_dsc0.750.pth.tar",
+  "checkpoint_sha256": "3260306722da62af5223cfa346ec6f3a42a3415542b94d74d8d516c8fb442e34",
+  "upstream_commit": "6357a1d7fc44c36db9b1d1ccaa372409253142cf",
+  "baseline_commit": "fd900e14cbaf22318deb94184224a3bbab4afb5a",
+  "gpu": "Tesla T4",
+  "pytorch": "2.14.1+cu130",
+  "seed": 42,
+  "mc_passes": null,
+  "bayes_flow_selection": null
+}
