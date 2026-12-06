@@ -1,0 +1,4 @@
+metric,mean,std,n_cases
+Dice (official: mean/std over all structure x case values),0.7606545224712529,0.12191089054421735,115
+Dice (mean/std across cases),0.760654522471253,0.026631487598257515,115
+"% |J|<=0 (official, across cases)",0.0,0.0,115
