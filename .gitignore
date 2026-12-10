@@ -14,3 +14,9 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .venv/
+
+# Executing files
+execute.txt
+
+# Helping scripts
+audit_dataset_geometry.py
