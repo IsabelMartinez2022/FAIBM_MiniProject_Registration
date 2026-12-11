@@ -1,0 +1,3 @@
+experiment,rank,case_id,n_cases,team_dice,rerun_dice,initial_dice,team_pct_nonpos_vxm,rerun_pct_nonpos_vxm,rerun_pct_nonpos_l2r,seconds,checkpoint_sha256,revision
+oasis_to_ixi,best,subject_135,115,0.718723,0.718755,0.4598,1.37906,1.379322,1.471058,9.6,2a345e86301790084957036c2c8e6953af70fe4e53f10ad581d93daa1d54d4a1,71d85b8ef2f3d0253d3d2fe7ebc24c321a052e50
+oasis_to_ixi,worst,subject_206,115,0.468908,0.46894,0.290309,1.190127,1.190331,1.269497,8.4,2a345e86301790084957036c2c8e6953af70fe4e53f10ad581d93daa1d54d4a1,71d85b8ef2f3d0253d3d2fe7ebc24c321a052e50
