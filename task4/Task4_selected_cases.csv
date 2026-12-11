@@ -1,0 +1,9 @@
+experiment,rank,case,Dice,n_cases
+ixi,best,subject_366,0.7954921473575779,115
+ixi,worst,subject_206,0.6644800541584359,115
+oasis,best,0445_0446,0.8736336075802359,19
+oasis,worst,0440_0441,0.8155195537547284,19
+ixi_to_oasis,best,p_0451_0452,0.821307,19
+ixi_to_oasis,worst,p_0444_0445,0.718914,19
+oasis_to_ixi,best,subject_135,0.718723,115
+oasis_to_ixi,worst,subject_206,0.468908,115
