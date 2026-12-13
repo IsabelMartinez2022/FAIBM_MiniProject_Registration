@@ -8,14 +8,11 @@ score_case_task_03 in the TransMorph_repo/TransMorph_OASIS/evaluation.py:
   4. SDlogJ = std(log(clip(jacdet + 3)))   <- '+3' is in the official code, kept as-is
 
 EXTRA: for the cross-dataset table, % |J| <= 0 with the IXI function (jacdet_vxm) and with the Learn2Reg function.
-
-Usage (from the project root):
-  python scripts/oasis_eval.py --pkl_dir data/OASIS/Test --disp_dir outputs/oasis/task_03 --out_dir outputs/oasis
 """
 import argparse, glob, os, pickle, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, 'third_party', 'TransMorph_OASIS'))   # for surface_distance
+sys.path.insert(0, os.path.join(ROOT, 'TransMorph_repo', 'TransMorph_OASIS'))   # for surface_distance
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 
 import numpy as np

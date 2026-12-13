@@ -1,5 +1,5 @@
-# Tested with Python 3.13, torch 2.15, timm 1.0.31, scipy 1.18 (Nov 2026).
-# The official repo pins nothing; record what you actually ran with:  pip freeze > results/pip_freeze.txt
+# Tested with Python 3.9 (conda), torch 2.5.1+cu121, timm 1.0.30, scipy 1.13.1, numpy 2.0.2 (Nov 2026), on an NVIDIA GeForce MX250 (4 GB).
+# The official repo pins no versions; exact versions used are in results/pip_freeze.txt
 torch
 torchvision
 timm
