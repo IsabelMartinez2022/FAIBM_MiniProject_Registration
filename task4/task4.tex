@@ -1,0 +1,71 @@
+\begingroup\setstretch{1.0}\setlength{\parskip}{3pt}
+\subsection{Case selection and visual assessment}
+We selected the highest and lowest mean Dice within each of the four evaluations of standard TransMorph~\cite{chen2022transmorphixi}. For IXI, we registered a moving atlas to each of 115 fixed test scans. For OASIS, we registered one patient scan to another in 19 validation pairs. We ranked cases using the original Task~2 and Task~3 scores. The extremes illustrate the range of outcomes within each protocol. They cannot establish how often an error occurs.
+
+Figures~\ref{fig:t4ixi}--\ref{fig:t4o2i} show three central slices per case. Read each row from left to right to compare the fixed image, moving image, registered image and displacement magnitude $\lVert u\rVert_2$ in voxels. Within each evaluation, both cases share a displacement colour scale, from zero to a common upper bound covering both fields. The percentage of voxels with $\det J_{\phi}\leq 0$ measures local folding of the transformation $\phi$. Magnitude alone cannot locate folds because the determinant depends on spatial derivatives.
+
+We reran inference with the released checkpoints to generate the images. The in-dataset titles use Task~2 scores. The cross-dataset titles show the rerun scores, which differed from Task~3 by at most $0.000032$ in Dice and $0.00032$ percentage points in folding. The original ranking was preserved.
+
+\subsection{Reproducibility of the in-dataset results}
+\begin{table}[H]
+\centering
+\small
+\caption{Standard TransMorph compared with the official IXI results after the label-warping update and the Learn2Reg OASIS validation leaderboard. We show standard deviations where available.}
+\label{tab:t4repro}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcc@{}}
+\toprule
+Dataset & Metric & Reproduced & Official \\
+\midrule
+IXI & Dice & $0.753\pm0.126$ & $0.753\pm0.123$ \\
+    & Folding (\%) & $1.502\pm0.342$ & $1.579\pm0.328$ \\
+\midrule
+OASIS & Dice & $0.8575\pm0.0146$ & $0.8575\pm0.0145$ \\
+      & HD95 & $1.4594\pm0.3342$ & $1.4594$ \\
+      & SDlogJ & $0.1253\pm0.0156$ & $0.1253$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+The IXI mean Dice matched at three decimals. Following the official analysis, we pooled all $17\times115$ structure--case scores for the Dice standard deviation. The SD across the 115 case means alone was $0.0305$. All other SDs in Table~\ref{tab:t4repro} are across cases. The OASIS means matched at four decimals.
+
+Agreement on OASIS refers to the repository's validation results. As discussed in Task~2, the paper reports HD95 $1.494$ and SDlogJ $0.118$ for the standard model on validation, whereas the repository reports $1.4594$ and $0.1253$. The sources provide no explanation. Different checkpoints or evaluation details may contribute, but we cannot establish the cause. We evaluated 19 validation pairs because the challenge test labels are not public. The paper also reports separate test results supplied by the challenge organisers, which we could not independently reproduce.
+
+The IXI folding rate was $0.077$ percentage points below the reference. Applying the Learn2Reg determinant routine to the same fields gave $1.602\%$. This sensitivity could account for a discrepancy of this size, although its exact cause remains uncertain.
+
+The released code documents the label grouping and scoring procedure. However, Section~4.1.2 of the paper reports 29 anatomical labels for IXI, whereas the official repository and evaluation code use 30. This inconsistency makes the evaluation setup less clear. We followed the released code and grouped these labels into 17 structures for the reported Dice scores. Two defaults required explicit changes to reproduce the published settings. We selected the IXI test split instead of validation and the standard OASIS checkpoint instead of the Large variant. We preserved the supplied preprocessing and bilinear warping of one-hot labels, processing one channel at a time to fit GPU memory. Changing the split, interpolation or software version can affect the comparison.
+\clearpage
+
+\endgroup
+% Keep each pair and its interpretation together on a single page.
+\begingroup
+\newcommand{\taskfourpair}[5]{%
+  \begin{figure}[p]
+  \centering
+  {\large\bfseries #1\par}
+  \vspace{3pt}
+  \includegraphics[width=0.90\linewidth]{figures/task4/#2.pdf}\par
+  \vspace{5pt}
+  \includegraphics[width=0.90\linewidth]{figures/task4/#3.pdf}\par
+  \caption{#4}\label{#5}
+  \end{figure}
+  \clearpage
+}
+\taskfourpair{IXI model on IXI test subjects}
+{ixi_best_subject_366}{ixi_worst_subject_206}
+{Atlas-to-subject registration for subjects 366 (top) and 206 (bottom). In the middle row, the narrow atlas ventricles expand towards the fixed outline in subject 366. Subject 206 has lower tissue contrast, which makes intensity differences difficult to interpret. The third-ventricle Dice falls from 0.804 to 0.562 and the putamen Dice from 0.743 to 0.518. The poorer overlap occurs despite slightly less folding (1.42\% versus 1.51\%).}
+{fig:t4ixi}
+
+\taskfourpair{OASIS model on OASIS validation pairs}
+{oasis_best_0445_0446}{oasis_worst_0440_0441}
+{Patient-to-patient registration for pairs 0445--0446 (top) and 0440--0441 (bottom). In the upper example the registered lateral ventricles follow the fixed outline more closely than the moving ventricles do. The lower example retains good overall alignment, yet HD95 rises from 1.278 to 1.994 as Dice falls from 0.8736 to 0.8155. Local boundary errors can have a larger effect on HD95 than is apparent in three central slices. Folding again decreases in the lower-scoring pair.}
+{fig:t4oasis}
+
+\taskfourpair{IXI model on OASIS validation pairs}
+{ixi_to_oasis_best_p_0451_0452}{ixi_to_oasis_worst_p_0444_0445}
+{Cross-dataset registration for pairs 0451--0452 (top) and 0444--0445 (bottom). In the lower example the moving ventricles are much wider than the fixed ventricles. Registration narrows them substantially, although differences remain near the ventricular margins. This pair improves more from its initial Dice (0.4523 to 0.7189) than the upper pair (0.6828 to 0.8213). It also has more folding (1.61\% versus 0.97\%), so a large gain in overlap can accompany a less regular deformation.}
+{fig:t4i2o}
+
+\taskfourpair{OASIS model on IXI test subjects}
+{oasis_to_ixi_best_subject_135}{oasis_to_ixi_worst_subject_206}
+{Cross-dataset registration for subjects 135 (top) and 206 (bottom). The registered atlas follows the ventricular outline more closely in subject 135. In subject 206 the sagittal slice shows a pronounced contour change near the posterior displacement peak. The low fixed-image contrast limits visual assessment. Subject 206 ranks last with both models, despite less folding than subject 135. Direct comparison with Figure~\ref{fig:t4ixi} is limited by the switch from 17 grouped structures to 35 common labels.}
+{fig:t4o2i}
+\endgroup

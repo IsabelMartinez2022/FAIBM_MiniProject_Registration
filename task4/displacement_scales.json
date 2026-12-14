@@ -1,0 +1,62 @@
+{
+  "ixi": {
+    "vmin": 0.0,
+    "vmax": 30.0,
+    "ticks": [
+      0.0,
+      6.0,
+      12.0,
+      18.0,
+      24.0,
+      30.0
+    ],
+    "unit": "voxels",
+    "scope": "best and worst cases, all three central slices",
+    "maximum_observed": 28.561201095581055
+  },
+  "oasis": {
+    "vmin": 0.0,
+    "vmax": 15.0,
+    "ticks": [
+      0.0,
+      3.0,
+      6.0,
+      9.0,
+      12.0,
+      15.0
+    ],
+    "unit": "voxels",
+    "scope": "best and worst cases, all three central slices",
+    "maximum_observed": 14.538678169250488
+  },
+  "ixi_to_oasis": {
+    "vmin": 0.0,
+    "vmax": 20.0,
+    "ticks": [
+      0.0,
+      4.0,
+      8.0,
+      12.0,
+      16.0,
+      20.0
+    ],
+    "unit": "voxels",
+    "scope": "best and worst cases, all three central slices",
+    "maximum_observed": 16.560094833374023
+  },
+  "oasis_to_ixi": {
+    "vmin": 0.0,
+    "vmax": 20.0,
+    "ticks": [
+      0.0,
+      4.0,
+      8.0,
+      12.0,
+      16.0,
+      20.0
+    ],
+    "unit": "voxels",
+    "scope": "best and worst cases, all three central slices",
+    "maximum_observed": 18.044363021850586
+  }
+}
