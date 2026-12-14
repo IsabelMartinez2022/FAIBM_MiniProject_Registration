@@ -18,7 +18,7 @@ Setup, data and weights: see the [main README](../README.md).
 | OASIS | Learn2Reg validation, n = 19 | Dice (35 structures) | 0.8575 ± 0.0146 | 0.8575 ± 0.0145 ² |
 | OASIS | | SDlogJ | 0.1253 ± 0.0156 | 0.1253 ² |
 | OASIS | | HD95 | 1.4594 ± 0.3342 | 1.4594 ² |
-| OASIS | | % \|J\| ≤ 0 | 0.81 ± 0.14 | not reported |
+| OASIS | | % \|J\| ≤ 0 | 0.807 ± 0.142 | not reported |
 
 ¹ Official repository, IXI results after the label-warping update of Sept 2022.
 ² Official repository, Learn2Reg validation leaderboard.
@@ -38,8 +38,15 @@ Setup, data and weights: see the [main README](../README.md).
 
 | Path | Content |
 |---|---|
-| [`ixi/`](ixi) | `summary.csv`, `per_structure_dice.csv` |
-| [`oasis/`](oasis) | `summary.csv`, `per_structure_dice.csv` |
+| [`ixi/summary.csv`](ixi/summary.csv) | mean and SD of all IXI metrics |
+| [`ixi/per_structure_dice.csv`](ixi/per_structure_dice.csv) | Dice per structure (17), mean and SD over cases |
+| [`ixi/per_case_17structures.csv`](ixi/per_case_17structures.csv) | per subject: Dice of each structure, mean Dice and % \|J\| ≤ 0 |
+| [`ixi/per_case_extra.csv`](ixi/per_case_extra.csv) | per subject: file name, Dice over all 46 labels before and after registration, % \|J\| ≤ 0 (both Jacobian functions) |
+| [`oasis/summary.csv`](oasis/summary.csv) | mean and SD of all OASIS metrics |
+| [`oasis/per_structure_dice.csv`](oasis/per_structure_dice.csv) | Dice per label (35), mean and SD over pairs |
+| [`oasis/per_case.csv`](oasis/per_case.csv) | per pair: Dice, HD95, SDlogJ and % \|J\| ≤ 0 |
+| [`oasis/per_structure_dice_by_case.csv`](oasis/per_structure_dice_by_case.csv) | Dice of each label in each pair |
+| [`oasis/per_structure_hd95_by_case.csv`](oasis/per_structure_hd95_by_case.csv) | HD95 of each label in each pair |
 | [`figures/`](figures) | moving, fixed and warped images of example cases |
 | [`pip_freeze.txt`](pip_freeze.txt) | exact package versions used |
 
